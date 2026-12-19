@@ -1,0 +1,137 @@
+/* Общие стили для всего проекта */
+
+:root {
+    --bg: #fdf6e3;
+    --text: #333333;
+    --accent: #b85c24;
+    --accent-text: #ffffff;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    max-width: 800px;
+}
+
+header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+header p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: var(--accent);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 5px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: #fff;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: var(--accent);
+    color: var(--accent-text);
+}
+
+h1 {
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* Стили для карточек (используются на главной и в каталоге) */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+
+/* Стили для формы */
+
+form {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+footer {
+    margin-top: 40px;
+    padding-top: 10px;
+    border-top: 1px solid var(--accent);
+    text-align: center;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экопункт · Расчёт пользы</title>
+
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#b85c24">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <p>Экопункт</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог отходов</a></li>
+                <li><a href="form.html" aria-current="page">Расчёт пользы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Рассчитай свой вклад</h1>
+        <p>Укажи вид отходов и количество сданных килограммов.</p>
+
+        <form id="orderForm">
+            <label for="item">Вид отходов:</label>
+            <select id="item" required>
+                <option value="plastic">Пластик</option>
+                <option value="paper">Бумага и картон</option>
+                <option value="glass">Стекло</option>
+                <option value="metal">Металл</option>
+                <option value="battery">Батарейки</option>
+            </select>
+
+            <label for="quantity">Количество, кг:</label>
+            <input id="quantity" type="number" min="1" step="1" placeholder="Например, 5" required>
+
+            <button type="submit" class="btn">Рассчитать</button>
+
+            <p id="result" role="status" aria-live="polite" style="font-weight: bold; color: #b85c24; margin-top: 15px;"></p>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2026 Экопункт</p>
+    </footer>
+
+    <script src="form.js" defer></script>
+
+    <!-- Регистрация Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch((error) => {
+                console.error("Не удалось зарегистрировать service worker:", error);
+            });
+        }
+    </script>
+</body>
+
+</html>
